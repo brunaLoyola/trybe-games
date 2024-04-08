@@ -40,18 +40,43 @@ public class TrybeGamesDatabase
     return gamesPlayedByPlayer;
 }
     // 6. Crie a funcionalidade de buscar jogos comprados por uma pessoa jogadora
-    public List<Game> GetGamesOwnedBy(Player playerEntry)
+    public List<Game> GetGamesOwnedBy(Player player)
     {
-        // Implementar
-        throw new NotImplementedException();
+    List<Game> gamesOwnedByPlayer = new List<Game>();
+
+    foreach (Game game in Games)
+    {
+        if (game.Players.Any(playerId => playerId == player.Id))
+        {
+            gamesOwnedByPlayer.Add(game);
+        }
+    }
+
+    return gamesOwnedByPlayer;
     }
 
 
     // 7. Crie a funcionalidade de buscar todos os jogos junto do nome do estúdio desenvolvedor
     public List<GameWithStudio> GetGamesWithStudio()
     {
-        // Implementar
-        throw new NotImplementedException();                      
+       List<GameWithStudio> gamesWithStudio = new List<GameWithStudio>();
+
+    foreach (Game game in Games)
+    {
+        GameStudio studio = GameStudios.FirstOrDefault(s => s.Id == game.DeveloperStudio);
+
+        if (studio != null)
+        {
+            gamesWithStudio.Add(new GameWithStudio
+            {
+                GameName = game.Name,
+                StudioName = studio.Name,
+                NumberOfPlayers = game.Players.Count
+            });
+        }
+    }
+
+    return gamesWithStudio;                 
     }
     
     // 8. Crie a funcionalidade de buscar todos os diferentes Tipos de jogos dentre os jogos cadastrados
