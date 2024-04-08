@@ -80,17 +80,33 @@ public class TrybeGamesDatabase
     }
     
     // 8. Crie a funcionalidade de buscar todos os diferentes Tipos de jogos dentre os jogos cadastrados
-    public List<GameType> GetGameTypes()
+   public List<GameType> GetGameTypes()
     {
-        // Implementar
-        throw new NotImplementedException();
+    HashSet<GameType> uniqueGameTypes = new HashSet<GameType>();
+
+    foreach (Game game in Games)
+    {
+        uniqueGameTypes.Add(game.GameType);
+    }
+
+    return uniqueGameTypes.ToList();
     }
 
     // 9. Crie a funcionalidade de buscar todos os estúdios de jogos junto dos seus jogos desenvolvidos com suas pessoas jogadoras
     public List<StudioGamesPlayers> GetStudiosWithGamesAndPlayers()
     {
-        // Implementar
-        throw new NotImplementedException();
+    var studiosWithGamesAndPlayers = GameStudios.Select(studio => new StudioGamesPlayers
+    {
+        GameStudioName = studio.Name,
+        Games = Games.Where(game => game.DeveloperStudio == studio.Id)
+                    .Select(game => new GamePlayer
+                    {
+                        GameName = game.Name,
+                        Players = Players.Where(player => game.Players.Contains(player.Id)).ToList()
+                    }).ToList()
+    }).ToList();
+
+    return studiosWithGamesAndPlayers;
     }
 
 }
