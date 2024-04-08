@@ -25,12 +25,20 @@ public class TrybeGamesDatabase
 }
 
     // 5. Crie a funcionalidade de buscar jogos jogados por uma pessoa jogadora
-    public List<Game> GetGamesPlayedBy(Player player)
+   public List<Game> GetGamesPlayedBy(Player player)
+{
+    List<Game> gamesPlayedByPlayer = new List<Game>();
+
+    foreach (Game game in Games)
     {
-        // Implementar
-        throw new NotImplementedException();  
+        if (game.Players.Contains(player.Id))
+        {
+            gamesPlayedByPlayer.Add(game);
+        }
     }
 
+    return gamesPlayedByPlayer;
+}
     // 6. Crie a funcionalidade de buscar jogos comprados por uma pessoa jogadora
     public List<Game> GetGamesOwnedBy(Player playerEntry)
     {
