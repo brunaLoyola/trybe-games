@@ -120,16 +120,36 @@ public class TrybeGamesController
     // 1. Crie a funcionalidde para adicionar uma nova pessoa jogadora ao banco de dados
     public void AddPlayer()
     {
-        // implementar
-        Console.WriteLine("Ainda não é possível realizar essa funcionalidade!");
+        Console.WriteLine("Digite o nome da nova pessoa jogadora:");
+        string playerName = Console.ReadLine();
+
+        Player newPlayer = new Player
+        {
+            Id = database.Players.Any() ? database.Players.Max(p => p.Id) + 1 : 1,
+            Name = playerName
+        };
+
+        database.Players.AddRange(new[] { newPlayer });
     }
 
     // 2. Crie a funcionalidade de adicionar um novo estúdio de jogos ao banco de dados
-    public void AddGameStudio()
+   public void AddGameStudio()
+{
+    Console.WriteLine("Digite o nome do novo Estúdio de Jogos:");
+    string gameStudioName = Console.ReadLine();
+    
+    int nextId = database.GameStudios.Count > 0 ? database.GameStudios.Max(s => s.Id) + 1 : 1;
+
+    GameStudio newGameStudio = new GameStudio
     {
-        // implementar
-        Console.WriteLine("Ainda não é possível realizar essa funcionalidade!");
-    }
+        Id = nextId,
+        Name = gameStudioName,
+        CreatedAt = DateTime.Now
+    };
+    
+    database.GameStudios.Add(newGameStudio);
+    Console.WriteLine("Estúdio de jogos adicionado com sucesso!");
+}
 
     // 3. Crie a funcionalidade de adicionar novo Jogo ao Banco de dados
     public void AddGame()
