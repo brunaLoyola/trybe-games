@@ -9,11 +9,20 @@ public class TrybeGamesDatabase
     public List<Player> Players = new List<Player>();
 
     // 4. Crie a funcionalidade de buscar jogos desenvolvidos por um estúdio de jogos
-    public List<Game> GetGamesDevelopedBy(GameStudio gameStudio)
+   public List<Game> GetGamesDevelopedBy(GameStudio gameStudio)
+{
+    List<Game> gamesDevelopedByStudio = new List<Game>();
+
+    foreach (Game game in Games)
     {
-        // implementar
-        throw new NotImplementedException();
+        if (game.DeveloperStudio == gameStudio.Id)
+        {
+            gamesDevelopedByStudio.Add(game);
+        }
     }
+
+    return gamesDevelopedByStudio;
+}
 
     // 5. Crie a funcionalidade de buscar jogos jogados por uma pessoa jogadora
     public List<Game> GetGamesPlayedBy(Player player)
