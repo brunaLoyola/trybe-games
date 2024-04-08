@@ -154,9 +154,29 @@ public class TrybeGamesController
     // 3. Crie a funcionalidade de adicionar novo Jogo ao Banco de dados
     public void AddGame()
     {
-        // implementar
-        Console.WriteLine("Ainda não é possível realizar essa funcionalidade!");
+
+    Console.WriteLine("Digite o nome do jogo:");
+    string name = Console.ReadLine();
+
+    Console.WriteLine("Digite a data de lançamento do jogo (formato: dd/MM/yyyy):");
+    DateTime releaseDate = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+    Console.WriteLine("Digite o tipo do jogo:");
+    PrintGameTypes();
+    GameType gameType = (GameType)int.Parse(Console.ReadLine());
+
+    int id = database.Games.Count + 1;
+    database.Games.Add(new Game
+    {
+        Id = id,
+        Name = name,
+        ReleaseDate = releaseDate,
+        GameType = gameType
+    });
+
+    Console.WriteLine("Jogo adicionado com sucesso!");
     }
+
 
     public void ChangeGameStudio(Game game)
     {
